@@ -8,10 +8,21 @@ public class SpawnManager : MonoBehaviour
     private int animalIndex;
     public float spawnRangeX = 15;
 
+    private void Start()
+    {
+        InvokeRepeating(nameof(SpawAnimal), 2f, 4f);
+    }
+
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.S))
         {
+            SpawAnimal();
+        }
+    }
+
+    void SpawAnimal()
+    {
             animalIndex = Random.Range(0, animalPrefabs.Length);
             Vector3 spawnPos = new(
                 Random.Range(-spawnRangeX, spawnRangeX),
@@ -23,6 +34,6 @@ public class SpawnManager : MonoBehaviour
                 spawnPos,
                 animalPrefabs[animalIndex].transform.rotation
             );
-        }
     }
 }
+ 
